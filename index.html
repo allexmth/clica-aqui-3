@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para Você</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Camada 1: Orbes Aurora -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Camada 2: Partículas Interativas -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- TELA 1: Início -->
+  <main id="start-screen" class="screen-layer active">
+    <div class="screen-card">
+      <span class="eyebrow">UM PEQUENO DETALHE</span>
+      <h1 class="hero-title">Fiz algo pensando em você</h1>
+      <p class="hero-subtitle">Aumenta o som do celular e toca na tela se quiser ver a mágica acontecer.</p>
+
+      <button id="start-btn" class="glass-btn">
+        <span class="btn-glow"></span>
+        <span class="btn-text">Clica aqui para iniciar</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- TELA 2: Transição com Carinha Sem Jeito -->
+  <section id="bridge-screen" class="screen-layer hidden-screen" aria-hidden="true">
+    <div class="screen-card">
+      <h2 id="balloon-text" class="bridge-title" data-text="Para um bom momento, uma boa música, né? 😅">
+        Para um bom momento, uma boa música, né? 😅
+      </h2>
+
+      <button id="to-player-btn" class="glass-btn secondary-cta">
+        <span class="btn-glow"></span>
+        <span class="btn-text">Dar o play 🎧</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- TELA 3: Player Estilo Spotify -->
+  <section id="player-screen" class="screen-layer hidden-screen" aria-hidden="true">
+    <div class="player-shell">
+
+      <header class="player-header">
+        <div class="track-counter" id="track-counter">FAIXA 1 DE 6</div>
+        <div id="mood-caption" class="mood-caption">
+          Carregando...
+        </div>
+      </header>
+
+      <div class="artwork-stage" id="artwork-stage">
+        <div id="artwork-card" class="artwork-card">
+          <div id="artwork-loader" class="artwork-loader hidden" aria-hidden="true">
+            <div class="spinner-ring"></div>
+            <span id="loader-label" class="loader-label">Procurando a próxima...</span>
+          </div>
+
+          <div id="artwork-visual" class="artwork-visual">
+            <span id="artwork-emoji" class="artwork-emoji">🎵</span>
+            <span id="artwork-badge" class="artwork-badge">VIBE</span>
+          </div>
+          <img id="artwork-img" class="artwork-img hidden" src="" alt="Capa da música" />
+        </div>
+      </div>
+
+      <div class="track-meta">
+        <div class="track-titles" id="track-titles">
+          <h2 id="track-title">Título</h2>
+          <p id="track-artist">Artista</p>
+        </div>
+        <button id="like-btn" class="icon-btn like-btn" aria-label="Curtir música">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="progress-area">
+        <div id="progress-track" class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="time-row">
+          <span id="current-time">0:00</span>
+          <span id="total-time">0:00</span>
+        </div>
+      </div>
+
+      <div class="player-controls">
+        <button id="prev-btn" class="icon-btn nav-btn" aria-label="Música anterior">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+          </svg>
+        </button>
+
+        <button id="play-pause-btn" class="play-circle-btn" aria-label="Tocar ou pausar">
+          <svg id="pause-icon" viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+          <svg id="play-icon" class="hidden" viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+
+        <button id="next-btn" class="icon-btn nav-btn" aria-label="Próxima música">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="player-footer">
+        <button id="next-phase-btn" class="next-phase-btn hidden">
+          Agora sim, continuar ✨
+        </button>
+        <p id="swipe-hint" class="swipe-hint">Toque em avançar ou arraste a capa</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TELA 4: Pergunta se gosta de colorir -->
+  <section id="color-ask-screen" class="screen-layer hidden-screen" aria-hidden="true">
+    <div class="screen-card">
+      <span class="eyebrow">ENQUANTO TOCA FINE LINE</span>
+      <h2 class="hero-title">Você gosta de colorir? 🎨</h2>
+      <p class="hero-subtitle">Responde com sinceridade, prometo que vale a pena.</p>
+
+      <div class="choice-row">
+        <button class="glass-btn choice-btn" data-answer="yes">
+          <span class="btn-glow"></span>
+          <span class="btn-text">Sim, amo! ✨</span>
+        </button>
+        <button class="glass-btn choice-btn subtle-choice" data-answer="maybe">
+          <span class="btn-text">Mais ou menos 😅</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 5: Escolha do Lápis Especial -->
+  <section id="pencil-pick-screen" class="screen-layer hidden-screen" aria-hidden="true">
+    <div class="screen-card pencil-picker-card">
+      <span class="eyebrow" id="pencil-eyebrow">ANTES DE COMEÇAR</span>
+      <h2 class="hero-title">Escolhe o seu lápis</h2>
+      <p class="hero-subtitle" id="pencil-hint">Um deles foi feito especialmente pensando nas suas cores...</p>
+
+      <div class="pencils-grid">
+        <!-- Lápis 1: Sem graça -->
+        <button class="pencil-option boring-pencil" data-type="boring-gray">
+          <div class="pencil-graphic gray-stick">
+            <span class="pencil-tip"></span>
+          </div>
+          <span class="pencil-name">Cinza Comum</span>
+          <span class="pencil-tag">Sem graça</span>
+        </button>
+
+        <!-- Lápis 2: O Especial Dela (Destaque total) -->
+        <button class="pencil-option special-pencil" id="special-pencil-btn" data-type="special">
+          <div class="special-aura"></div>
+          <div class="pencil-graphic magic-stick">
+            <span class="pencil-tip magic-tip"></span>
+          </div>
+          <span class="pencil-name">Lápis Especial ✨</span>
+          <span class="pencil-tag special-tag">Roxo • Preto • Azul</span>
+        </button>
+
+        <!-- Lápis 3: Sem graça -->
+        <button class="pencil-option boring-pencil" data-type="boring-beige">
+          <div class="pencil-graphic beige-stick">
+            <span class="pencil-tip"></span>
+          </div>
+          <span class="pencil-name">Bege Apagado</span>
+          <span class="pencil-tag">Entediante</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 6: Quadro Branco para Colorir -->
+  <section id="canvas-board-screen" class="screen-layer board-layer hidden-screen" aria-hidden="true">
+    <div class="board-shell">
+
+      <!-- Barra Superior do Quadro -->
+      <header class="board-topbar">
+        <div class="board-status">
+          <span class="board-title">Solta a criatividade 🎨</span>
+          <div class="ink-meter">
+            <div id="ink-meter-fill" class="ink-meter-fill"></div>
+          </div>
+        </div>
+
+        <button id="clear-board-btn" class="clear-box-btn" type="button">
+          Limpar
+        </button>
+      </header>
+
+      <!-- Área Branca de Desenho -->
+      <div class="paper-wrapper" id="paper-wrapper">
+        <canvas id="drawing-canvas"></canvas>
+        <canvas id="stroke-canvas" aria-hidden="true"></canvas>
+        <div id="paper-placeholder" class="paper-placeholder">
+          <span>Experimente desenhar um coração 💜</span>
+        </div>
+      </div>
+
+      <!-- Rodapé: Botão que só aparece depois que ela riscar bastante -->
+      <footer class="board-footer">
+        <p id="draw-more-hint" class="draw-more-hint">Rabisca mais um pouquinho para liberar o próximo passo...</p>
+        <button id="finish-art-btn" class="finish-art-btn hidden">
+          Pronto, terminei! Seguir ✨
+        </button>
+      </footer>
+
+    </div>
+  </section>
+
+  <!-- TELA 7: Convite para a próxima fase -->
+  <section id="final-stage-screen" class="screen-layer hidden-screen" aria-hidden="true">
+    <div class="screen-card">
+      <span class="eyebrow">ARTE CONCLUÍDA ❤️</span>
+      <h2 class="hero-title">Ficou incrível!</h2>
+      <p class="hero-subtitle">Tá na hora de mudar um pouco este clima, não acha?</p>
+      <button id="heart-transition-btn" class="glass-btn hold-btn" type="button" aria-label="Aperte e segure para ver a mágica acontecer">
+        <span class="hold-progress" aria-hidden="true"></span>
+        <span class="btn-text">Aperta e segura para ver a mágica acontecer</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- TELA 8: Primeira surpresa -->
+  <section id="notification-screen" class="screen-layer hidden-screen" aria-hidden="true">
+    <div class="screen-card notification-card">
+      <span class="eyebrow">UMA NOVA MENSAGEM</span>
+      <h2 class="hero-title">Olha só o que chegou...</h2>
+      <div class="notification-phone" aria-label="Notificação de uma mensagem especial">
+        <span class="notification-time" id="notification-time"></span>
+        <span class="notification-date" id="notification-date"></span>
+        <div class="notification-message">
+          <span class="notification-icon" aria-hidden="true">♥</span>
+          <div>
+            <strong>Uma surpresa</strong>
+            <p>Alguém preparou uma coisinha especial pra você.</p>
+          </div>
+        </div>
+      </div>
+      <p class="hero-subtitle">E isso é só o começo ✨</p>
+      <button id="open-letter-btn" class="glass-btn" type="button">
+        <span class="btn-glow"></span>
+        <span class="btn-text">Quero saber mais</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- TELA 9: Carta -->
+  <section id="letter-screen" class="screen-layer hidden-screen" aria-hidden="true">
+    <div class="screen-card letter-screen-card">
+      <span class="eyebrow">UMA CARTA PRA VOCÊ</span>
+      <h2 class="hero-title">Chegou uma carta</h2>
+      <p class="hero-subtitle" id="letter-hint">Toque no envelope para abrir.</p>
+
+      <button id="letter-envelope" class="letter-envelope" type="button" aria-label="Abrir a carta">
+        <span class="envelope-back" aria-hidden="true"></span>
+        <span class="envelope-paper-icon" aria-hidden="true">♥</span>
+        <span class="envelope-front" aria-hidden="true"></span>
+        <span class="envelope-flap" aria-hidden="true"></span>
+        <span class="envelope-seal" aria-hidden="true">♥</span>
+      </button>
+
+      <article id="letter-paper" class="letter-paper" aria-live="off">
+        <p id="letter-typed"></p><span id="letter-caret" class="letter-caret" aria-hidden="true"></span>
+        <p id="letter-signature" class="letter-signature hidden">— com carinho, J.</p>
+      </article>
+      <button id="letter-continue-btn" class="glass-btn hidden" type="button">
+        <span class="btn-glow"></span>
+        <span class="btn-text">Continuar ✨</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- TELA 10: Quiz -->
+  <section id="quiz-screen" class="screen-layer hidden-screen" aria-hidden="true">
+    <div class="quiz-shell">
+      <div class="quiz-progress" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+        <span id="quiz-progress-fill"></span>
+      </div>
+      <span id="quiz-counter" class="eyebrow quiz-counter">TESTE DE COMPATIBILIDADE · 1 DE 5</span>
+      <h2 id="quiz-question" class="hero-title"></h2>
+      <div id="compatibility-meter" class="compatibility-meter hidden" aria-live="off">0%</div>
+      <div id="quiz-options" class="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+      <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+      <button id="quiz-continue-btn" class="glass-btn hidden" type="button">
+        <span class="btn-glow"></span>
+        <span class="btn-text">Continuar ✨</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- TELA 11: Jardim -->
+  <section id="garden-screen" class="screen-layer hidden-screen" aria-hidden="true">
+    <div class="screen-card garden-screen-card">
+      <span class="eyebrow">UMA SURPRESA PRA VOCÊ</span>
+      <h2 class="hero-title">Um jardim só seu</h2>
+      <p class="hero-subtitle">Toque na grama para plantar flores.</p>
+      <div id="garden" class="garden" aria-label="Jardim interativo">
+        <p id="garden-hint" class="garden-hint">Toque aqui para plantar 🌱</p>
+      </div>
+      <p id="garden-message" class="garden-message" aria-live="polite"></p>
+      <div class="garden-actions">
+        <button id="plant-flower-btn" class="glass-btn" type="button">
+          <span class="btn-glow"></span>
+          <span class="btn-text">Plantar uma flor</span>
+        </button>
+        <div id="garden-choice-actions" class="garden-choice-actions hidden">
+          <button id="garden-continue-btn" class="glass-btn" type="button">
+            <span class="btn-glow"></span>
+            <span class="btn-text">Continuar ✨</span>
+          </button>
+          <button id="plant-more-flowers-btn" class="glass-btn garden-more-btn" type="button">
+            <span class="btn-text">Plantar mais flores 🌻</span>
+          </button>
+        </div>
+        <span id="flower-counter" class="eyebrow">0 / 12 flores</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 12: Convite -->
+  <section id="proposal-screen" class="screen-layer hidden-screen" aria-hidden="true">
+    <div class="screen-card proposal-card">
+      <span class="eyebrow">UM CONVITE SINCERO</span>
+      <span class="proposal-heart" aria-hidden="true">♥</span>
+      <h2 id="proposal-title" class="hero-title">Mariana, topa sair comigo?</h2>
+      <p id="proposal-copy" class="hero-subtitle">Um café, um passeio, o que você preferir.</p>
+      <div id="proposal-actions" class="proposal-actions">
+        <button id="proposal-yes-btn" class="glass-btn" type="button">
+          <span class="btn-glow"></span>
+          <span class="btn-text">Sim 💜</span>
+        </button>
+        <button id="proposal-no-btn" class="glass-btn proposal-no-btn" type="button">
+          <span class="btn-text">Não</span>
+        </button>
+      </div>
+      <p id="proposal-response" class="proposal-response" aria-live="polite"></p>
+      <p id="whatsapp-invite" class="hero-subtitle hidden">
+        Ele vai adorar saber um pouco do que você respondeu. Que tal mandar um WhatsApp?
+      </p>
+      <a id="send-whatsapp-btn" class="glass-btn whatsapp-btn hidden" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="btn-glow"></span>
+        <span class="btn-text">Mandar no WhatsApp</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Player de Áudio Real -->
+  <audio id="audio-player" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
