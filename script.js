@@ -727,7 +727,7 @@ Continua comigo? Ainda tem algumas surpresas.`;
   function respondToProposal(accepted) {
     proposalTitle.textContent = accepted ? "Então está combinado! 💜" : "Tudo bem 💛";
     proposalCopy.textContent = accepted
-      ? "Me responde com o dia e o lugar. Eu cuido do resto."
+      ? "Me responde com o dia. Eu cuido do lugar do resto."
       : "Obrigado por responder com sinceridade. O convite fica aqui, sem pressão.";
     proposalActions.classList.add("hidden");
     proposalResponse.textContent = accepted ? "✨💜✨" : "Tudo bem, de verdade.";
